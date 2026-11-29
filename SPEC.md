@@ -44,3 +44,5 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
   passphrase, chosen once at installation. One tool changes both at once.
 - 2026-11-29: no disk recovery key: a forgotten passphrase means the data is
   lost.
+- 2026-11-29: the installation medium is a live OS. The installer itself is under
+  study (a TUI started from the live OS is suggested).
