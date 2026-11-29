@@ -28,8 +28,12 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
 - 2026-11-29: the system image takes its packages from the official Arch
   repositories, plus a pxOS repository only if a package is missing. Never the AUR
   or a third-party repository.
-- 2026-11-29: Secure Boot is supported. It works as in ParticleOS: images are
-  signed with pxOS's own keys, without shim.
+- 2026-11-29: Secure Boot is supported but optional. It works as in ParticleOS:
+  images are signed with pxOS's own keys, without shim.
+- 2026-11-29: only pxOS keys are enrolled, never Microsoft certificates.
+- 2026-11-29: the download page asks to either disable Secure Boot or put the
+  firmware in setup mode before starting the live OS. The installer offers to
+  enroll the pxOS keys only when it detects setup mode.
 - 2026-11-29: the disk is encrypted with LUKS, unlocked by a passphrase typed at
   boot, without TPM. It covers all written data (settings and personal files).
   This differs from ParticleOS.
