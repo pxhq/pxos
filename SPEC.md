@@ -49,3 +49,5 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
   and `whiptail`), opened in a terminal window of the live OS. It drives
   `systemd-repart` and `bootctl`, sets the passphrase during installation, and
   handles error cases such as a wrong disk choice.
+- 2026-11-29: the installer only writes to a whole disk, which it erases. Dual
+  boot is not supported for now.
