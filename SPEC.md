@@ -113,3 +113,4 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
   schedule (depends on the hardware, to be tested).
 - 2026-11-29: at the passphrase prompt, the computer powers off after 5 minutes
   without a passphrase (to be tested).
+- 2026-11-29: Flatpak applications are updated automatically in the background.
