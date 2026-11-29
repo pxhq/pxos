@@ -58,6 +58,8 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
   manual approval; revisit this before the definitive key.
 - 2026-11-29: firmware updates are offered through `fwupd`, whose EFI binary
   (`fwupdx64.efi`) is signed with the pxOS key (to be tested).
+- 2026-11-29: the download page provides a signed checksum of the installation
+  image, with the command to verify it.
 - 2026-11-29: the key on GitHub is a development key, acceptable only while nobody
   uses pxOS as a daily driver. A definitive key, never stored on GitHub, is
   created with the move to Forgejo, and in any case before anyone does.
