@@ -97,3 +97,5 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
 - 2026-11-29: the installer only writes to a whole disk, which it erases. Dual
   boot is not supported for now.
 - 2026-11-29: users add applications with Flatpak, from Flathub.
+- 2026-11-29: swap is zram only (`zram-generator`), with no swap on disk.
+  Suspend to RAM is used; there is no hibernation (to be tested).
