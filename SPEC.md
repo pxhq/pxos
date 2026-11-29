@@ -101,3 +101,5 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
   Suspend to RAM is used; there is no hibernation (to be tested).
 - 2026-11-29: the encrypted partition uses btrfs, with no snapshots and no extra
   tuning.
+- 2026-11-29: all written data (settings, applications and personal files) shares
+  one encrypted partition; there is no separate `/home`.
