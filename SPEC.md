@@ -35,3 +35,8 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
 - 2026-11-29: the disk is encrypted with LUKS, unlocked by a passphrase typed at
   boot, without TPM. It covers all written data (settings and personal files).
   This differs from ParticleOS.
+- 2026-11-29: pxOS is strictly single-user: one machine, one person. Multiple
+  users are not supported.
+- 2026-11-29: after the LUKS passphrase the session opens directly, with no login
+  screen; a password is asked only by the lock screen. The account is a classic
+  Linux account, not `systemd-homed`.
