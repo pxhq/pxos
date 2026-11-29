@@ -32,3 +32,6 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
   own keys, without shim.
 - 2026-11-29: pxOS follows the latest stable Fedora release (45 today); moving to
   the next release is a normal update.
+- 2026-11-29: the disk is encrypted with LUKS, unlocked by a passphrase typed at
+  boot, without TPM. It covers all written data (settings and personal files).
+  This differs from ParticleOS.
