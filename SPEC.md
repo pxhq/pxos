@@ -48,7 +48,8 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
     (`systemd.credentials_boot_policy=strict`);
   - `/usr` must be signed and the root partition encrypted;
   - the boot menu editor is disabled (`editor no`);
-  - old vulnerable signed versions are revoked (method still to be designed).
+  - old vulnerable signed versions are revoked (method to be designed before the
+    definitive signing key is created).
 - 2026-11-29: for now pxOS is built and signed by GitHub Actions, with the signing
   key stored as a secret; this moves to a self-hosted Forgejo once that is stable.
   A copy of the keys is kept in the maintainer's password manager.
