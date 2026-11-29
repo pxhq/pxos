@@ -56,6 +56,8 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
 - 2026-11-29: the signing key on GitHub is kept in an environment usable only from
   the protected main branch, and third-party actions are pinned. Signing needs no
   manual approval; revisit this before the definitive key.
+- 2026-11-29: firmware updates are offered through `fwupd`, whose EFI binary
+  (`fwupdx64.efi`) is signed with the pxOS key (to be tested).
 - 2026-11-29: the key on GitHub is a development key, acceptable only while nobody
   uses pxOS as a daily driver. A definitive key, never stored on GitHub, is
   created with the move to Forgejo, and in any case before anyone does.
