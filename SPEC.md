@@ -96,3 +96,4 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
   handles error cases such as a wrong disk choice.
 - 2026-11-29: the installer only writes to a whole disk, which it erases. Dual
   boot is not supported for now.
+- 2026-11-29: users add applications with Flatpak, from Flathub.
