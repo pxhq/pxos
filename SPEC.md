@@ -30,3 +30,5 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
   to be kept in sync or newer.
 - 2026-11-29: Secure Boot works as in ParticleOS: images are signed with pxOS's
   own keys, without shim.
+- 2026-11-29: pxOS follows the latest stable Fedora release (45 today); moving to
+  the next release is a normal update.
