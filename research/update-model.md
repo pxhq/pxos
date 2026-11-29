@@ -1,6 +1,6 @@
 # Update model: what existing projects do
 
-Status: stage 1 (reading and measurements, 2026-11-29). VM tests not run yet. No decision.
+Status: stage 1 (reading and measurements) and stage 2 (rollback tests in VMs), 2026-11-29. No decision.
 
 Options: **A** Arch + mkosi + systemd-sysupdate A/B; **B** Fedora + bootc; **C** Arch + bootc.
 
@@ -77,9 +77,101 @@ looked at was in that build. `bootc` is not in the official Arch repositories (c
 - Dakota, zirconium-hawaii: bootc built from source with BuildStream. Inference: building a whole
   distribution is far from KISS.
 
-## Next: VM tests (not run)
+## Stage 2: rollback tests in VMs
 
-1. A: build a ParticleOS-like Arch image, publish a version that does not boot, check the machine
-   returns by itself.
-2. B: same with `fedora-bootc` (1 GB base image), with whatever boot counting it supports.
-3. C: suggested to drop (inference from the health table and the missing package).
+Option C was dropped after stage 1. For A and B: install v1, publish a broken v2, apply it, reboot,
+touch nothing, and wait about 400 s for v1 to come back. Evidence: serial console of each test VM.
+
+Two faults, same definition for both options:
+
+- **early crash**: PID 1 of the new system exits at once (`Kernel panic - not syncing: Attempted to
+  kill init!`); `panic=10` is on the kernel command line.
+- **broken service**: v2 boots, but an essential service fails and a boot health check depends on it.
+
+### Setups
+
+- Test VMs: KVM, UEFI, Secure Boot off, one fresh VM per test.
+- **A**: our own minimal mkosi recipe modeled on particleos (`d58b79c`): mkosi 26 (Fedora 45), Arch
+  packages of the day (systemd 262.2-1, kernel 7.3.6-arch1-1), systemd-boot, two `/usr` slots with
+  verity (unsigned), `systemd-sysupdate` with `TriesLeft=3` from a local directory, unencrypted ext4
+  root. Health check: one unit, `RequiredBy=boot-complete.target`, `FailureAction=reboot`.
+- **B**: `quay.io/fedora/fedora-bootc:45` of 2026-11-29 (bootc 1.17.1, greenboot 0.16.6, grub2
+  2.12-83, systemd 262.1), installed with `bootc install to-disk`, updated with `bootc switch` from
+  a local OCI archive. Health check: a greenboot `required.d` script.
+  - **B1**: adds the two unit lines of the upstream fix (`Conflicts=final.target`,
+    `Before=final.target` on `greenboot-set-rollback-trigger.service`).
+  - **B2**: B1 plus a local workaround (a 6-line script that sets `boot_counter=3 boot_success=0`
+    at shutdown when an update is staged).
+
+### Results
+
+| Setup | Broken service | Early crash |
+|---|---|---|
+| A | **back on v1**, 123 s | **back on v1**, 131 s (3 panics) |
+| B, root on btrfs | not tested | stuck in a panic loop |
+| B, root on ext4, stock packages | stays on broken v2 (`degraded`) | stuck in a panic loop |
+| B1 | **back on v1**, 142 s | stuck in a panic loop (16 panics) |
+| B2 | **back on v1**, 106 s | **back on v1**, 114 s (3 panics) |
+
+Both A tests were run twice with the same outcome (first run not timed); every other cell was run once.
+The btrfs and ext4 stock rows use the same image and `bootc install` command, without the B1/B2 files,
+and differ only by `--filesystem`.
+
+### Why stock B fails
+
+- bootc alone does not configure automatic rollback; the composefs backend has no boot counting yet
+  ([bootc docs](https://bootc.dev/bootc/bootc-boot-failure-detection.7.html)). greenboot does it
+  through a GRUB counter.
+- btrfs (cause not isolated: not retried with B1/B2): GRUB cannot write its counter, every boot prints `error: ...loadenv.c:check_blocklists:216:
+  sparse file not allowed`. The [GRUB 2.16 manual](https://www.gnu.org/software/grub/manual/grub/html_node/Environment-block.html)
+  mentions a reserved btrfs area for it; inference: Fedora's 2.12 does not have it.
+- greenboot 0.16.6: the trigger service is never stopped at shutdown, so it never runs
+  ([#218](https://github.com/fedora-iot/greenboot-rs/issues/218), checked in the test disk's
+  journal). Broken service then ends with `Boot counter exhausted but no rollback trigger set ...
+  manual intervention required` (seen on the running test VM). Fixed by [#230](https://github.com/fedora-iot/greenboot-rs/pull/230),
+  released in 0.16.7 on 11-24; the Fedora 45 repositories checked on 11-29 stop at 0.16.6
+  (updates-testing included).
+- Early crash: the counter is only set from userspace
+  ([#232](https://github.com/fedora-iot/greenboot-rs/issues/232), open). With B1 the machine loops.
+
+### Log excerpts
+
+```
+A, early crash:     Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100   (x3)
+                    afterwards: px_2_x86-64+0-3.efi, booted usrhash is v1's
+A, broken service:  Dependency failed for Mark the Current Boot Loader Entry as Good.
+                    Rebooting: unit px-critical.service failed                                (x3)
+B stock, broken service: Boot counter exhausted but no rollback trigger set ... manual intervention required
+B2, early crash:    greenboot: GRUB kernel fallback detected - new deployment failed to boot
+                    greenboot: Rollback to previous deployment completed successfully
+```
+
+### Friction met
+
+- A: `systemd-firstboot` blocked the first boot with a prompt (`systemd.firstboot=off`); mkosi 26 on
+  a Fedora host needed an empty pacman cache directory created by hand. Rollback itself worked on the
+  first test.
+- B: three causes of no rollback (above), met while testing.
+- Test-only lines: A about 120 lines of config (partitions, transfers, faults); B about 40 on top of
+  the base image.
+- Build time per version in the VM (6 vCPU): A about 2.5 min, B about 40 s.
+
+### Not tested
+
+- A hang without panic (needs a watchdog or a manual reset); power cuts during an update.
+- Secure Boot, signed verity, signed update downloads, disk encryption.
+- What happens at the next update after a rollback (is the bad version offered again?).
+- Real download size of an update (stage 1 estimates still stand).
+- A when v1 itself fails its health check. Inference: `FailureAction=reboot` loops without limit.
+
+## Reading of the results (inference)
+
+- For A: the rollback is part of systemd and systemd-boot and worked on current packages for both
+  faults. We wrote the health check, `FailureAction=reboot`, `TriesLeft=3` and `panic=10` (B got
+  `panic=10` too).
+- Against B today: rollback depends on greenboot and GRUB. The first fix is already released
+  upstream and only missing from Fedora (likely temporary); the second bug is open and needs a local
+  workaround. Once both are applied, B2 came back a bit faster than A (single runs).
+- Against A: we own more (partition layout, fixed slot sizes, publishing and signing), and a full
+  update is about 2.1 GB against a 0.59 GB median for a rechunked bootc image (stage 1, different
+  image contents; neither size was measured on our test images). Partial downloads would need extra tooling, as in KDE Linux.
