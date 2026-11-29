@@ -24,3 +24,6 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
 - 2026-11-29: pxOS is built on Arch Linux and updates by A/B slots with systemd
   (`systemd-sysupdate`, `systemd-boot` boot counting), chosen over Fedora +
   bootc after the rollback tests in `research/update-model.md`.
+- 2026-11-29: the system image takes its packages from the official Arch
+  repositories, plus a pxOS repository only if a package is missing. Never the AUR
+  or a third-party repository.
