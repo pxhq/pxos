@@ -60,6 +60,9 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
   marked as development builds that are not meant to be used.
 - 2026-11-29: boot has a graphical screen, and the keyboard layout used to type
   the LUKS passphrase can be set.
+- 2026-11-29: every keyboard layout is offered. The build generates one signed
+  kernel command line addon per layout (`vconsole.keymap=`), and the installer
+  copies only the chosen one to `/loader/addons/` (to be tested).
 - 2026-11-29: the disk is encrypted with LUKS, unlocked by a passphrase typed at
   boot, without TPM. It covers all written data (settings and personal files).
   This differs from ParticleOS.
