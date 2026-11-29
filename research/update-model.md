@@ -1,6 +1,6 @@
 # Update model: what existing projects do
 
-Status: stage 1 (reading and measurements) and stage 2 (rollback tests in VMs), 2026-11-29. Decision: see `SPEC.md` (first Arch + A/B, then replaced by Fedora + bootc the same day).
+Status: stage 1 (reading and measurements) and stage 2 (rollback tests in VMs), 2026-11-29. Decision: see `SPEC.md` (changed after this study: Fedora with A/B).
 
 Options: **A** Arch + mkosi + systemd-sysupdate A/B; **B** Fedora + bootc; **C** Arch + bootc.
 

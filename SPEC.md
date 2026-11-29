@@ -21,10 +21,12 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
 - 2026-11-29: pxOS is rolling for the user: no release upgrades and no special
   command to change version (unlike Ubuntu).
 - 2026-11-29: Arch + bootc is dropped (see `research/update-model.md`).
-- 2026-11-29: pxOS is built on Fedora and updates with bootc. This replaces the
-  earlier choice of Arch with A/B slots (`research/update-model.md`).
+- 2026-11-29: pxOS is built on Fedora and updates by A/B slots, modeled on
+  [ParticleOS](https://github.com/systemd/particleos) (`mkosi`,
+  `systemd-sysupdate`). This replaces the earlier choices of Arch with A/B slots
+  and of Fedora with bootc.
 - 2026-11-29: the system image takes its packages from the official Fedora
   repositories, plus a pxOS repository only if the Quickshell or Qt packages need
   to be kept in sync or newer.
-- 2026-11-29: Secure Boot relies on Fedora's signed boot chain; pxOS has no keys
-  of its own.
+- 2026-11-29: Secure Boot works as in ParticleOS: images are signed with pxOS's
+  own keys, without shim.
