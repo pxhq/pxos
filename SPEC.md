@@ -42,3 +42,5 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
   Linux account, not `systemd-homed`.
 - 2026-11-29: the account password (lock screen) is the same as the LUKS
   passphrase, chosen once at installation. One tool changes both at once.
+- 2026-11-29: no disk recovery key: a forgotten passphrase means the data is
+  lost.
