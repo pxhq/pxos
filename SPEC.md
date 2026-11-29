@@ -109,5 +109,7 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
   user can change this delay or disable the reboot (to be tested).
 - 2026-11-29: 5 minutes before an automatic reboot, an imperative warning tells
   the user to save their work now. The reboot cannot be postponed.
+- 2026-11-29: suspend changes nothing: the computer wakes up and reboots on
+  schedule (depends on the hardware, to be tested).
 - 2026-11-29: at the passphrase prompt, the computer powers off after 5 minutes
   without a passphrase (to be tested).
