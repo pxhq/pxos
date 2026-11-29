@@ -105,11 +105,6 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
   one encrypted partition; there is no separate `/home`.
 - 2026-11-29: system updates are downloaded and installed automatically, and take
   effect at the next boot.
-- 2026-11-29: after 24 hours locked without being unlocked, the computer reboots,
-  with or without a pending update, including from suspend (to be tested). This
-  takes the disk key out of memory.
-- 2026-11-29: at the passphrase prompt, the computer powers off after a few
-  minutes without a passphrase (delay to be set, to be tested).
-- 2026-11-29: once an update is installed, a reboot is forced 12 hours later by
-  default. The user can change this delay, up to 72 hours at most. A newer update
-  installed meanwhile does not restart the countdown (to be tested).
+- 2026-11-29: at the passphrase prompt, the computer powers off after 20 minutes
+  without a passphrase (to be tested). Not settled: whether, when and under whose
+  control the computer reboots on its own.
