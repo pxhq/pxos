@@ -41,6 +41,14 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
   warns gently that they may stop working. The download page asks to disable
   Secure Boot on computers with a dedicated graphics card (any brand), or for users
   who do not want to use setup mode.
+- 2026-11-29: boot hardening against physical tampering (to be tested):
+  - users are asked to set a firmware (BIOS) password;
+  - only complete boot files (UKI) are signed;
+  - unauthenticated boot credentials are refused
+    (`systemd.credentials_boot_policy=strict`);
+  - `/usr` must be signed and the root partition encrypted;
+  - the boot menu editor is disabled (`editor no`);
+  - old vulnerable signed versions are revoked (method still to be designed).
 - 2026-11-29: boot has a graphical screen, and the keyboard layout used to type
   the LUKS passphrase can be set.
 - 2026-11-29: the disk is encrypted with LUKS, unlocked by a passphrase typed at
