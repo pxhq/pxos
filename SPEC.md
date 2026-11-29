@@ -40,3 +40,5 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
 - 2026-11-29: after the LUKS passphrase the session opens directly, with no login
   screen; a password is asked only by the lock screen. The account is a classic
   Linux account, not `systemd-homed`.
+- 2026-11-29: the account password (lock screen) is the same as the LUKS
+  passphrase, chosen once at installation. One tool changes both at once.
