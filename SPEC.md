@@ -105,12 +105,7 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
   one encrypted partition; there is no separate `/home`.
 - 2026-11-29: system updates are downloaded and installed automatically, and take
   effect at the next boot.
-- 2026-11-29: the computer reboots automatically every 24 hours by default. The
-  user can change this delay or disable the reboot (to be tested).
-- 2026-11-29: 5 minutes before an automatic reboot, an imperative warning tells
-  the user to save their work now. The reboot cannot be postponed.
-- 2026-11-29: suspend changes nothing: the computer wakes up and reboots on
-  schedule (depends on the hardware, to be tested).
+- 2026-11-29: there is no automatic reboot; the user decides when to reboot.
 - 2026-11-29: at the passphrase prompt, the computer powers off after 5 minutes
   without a passphrase (to be tested).
 - 2026-11-29: Flatpak applications are updated automatically in the background.
