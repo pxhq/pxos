@@ -15,7 +15,7 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
 
 ## Decisions
 
-- 2026-11-29: this spec is `SPEC.md` in its own private repository, `pxhq/pxos`.
+- 2026-11-29: this spec is `SPEC.md` in its own repository, `pxhq/pxos`.
 - 2026-11-29: pxOS is image-based: the system is built ahead of time, replaced
   as a whole, and can go back to the previous version.
 - 2026-11-29: pxOS is rolling for the user: no release upgrades and no special
