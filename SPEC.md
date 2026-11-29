@@ -49,6 +49,9 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
   - `/usr` must be signed and the root partition encrypted;
   - the boot menu editor is disabled (`editor no`);
   - old vulnerable signed versions are revoked (method still to be designed).
+- 2026-11-29: for now pxOS is built and signed by GitHub Actions, with the signing
+  key stored as a secret; this moves to a self-hosted Forgejo once that is stable.
+  A copy of the keys is kept in the maintainer's password manager.
 - 2026-11-29: boot has a graphical screen, and the keyboard layout used to type
   the LUKS passphrase can be set.
 - 2026-11-29: the disk is encrypted with LUKS, unlocked by a passphrase typed at
