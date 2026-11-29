@@ -52,6 +52,9 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
 - 2026-11-29: for now pxOS is built and signed by GitHub Actions, with the signing
   key stored as a secret; this moves to a self-hosted Forgejo once that is stable.
   A copy of the keys is kept in the maintainer's password manager.
+- 2026-11-29: the key on GitHub is a development key, acceptable only while nobody
+  uses pxOS as a daily driver. A definitive key, never stored on GitHub, is
+  created with the move to Forgejo, and in any case before anyone does.
 - 2026-11-29: boot has a graphical screen, and the keyboard layout used to type
   the LUKS passphrase can be set.
 - 2026-11-29: the disk is encrypted with LUKS, unlocked by a passphrase typed at
