@@ -63,6 +63,8 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
 - 2026-11-29: the key on GitHub is a development key, acceptable only while nobody
   uses pxOS as a daily driver. A definitive key, never stored on GitHub, is
   created with the move to Forgejo, and in any case before anyone does.
+- 2026-11-29: test computers move to the definitive key by clearing the old keys
+  in the firmware and reinstalling; no in-place migration.
 - 2026-11-29: development happens in public: the `pxos` repository is public
   (replacing the private one), and update images are published as GitHub releases,
   marked as development builds that are not meant to be used.
