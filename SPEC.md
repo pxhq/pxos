@@ -34,10 +34,13 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
 - 2026-11-29: the download page asks to either disable Secure Boot or put the
   firmware in setup mode before starting the live OS. The installer offers to
   enroll the pxOS keys only when it detects setup mode.
-- 2026-11-29: if the installer detects a component that needs a Microsoft
-  signature at boot, it does not offer to enroll the keys. The download page asks
-  to disable Secure Boot on computers with a dedicated graphics card (any brand),
-  or for users who do not want to use setup mode.
+- 2026-11-29: if the installer detects a dedicated graphics card or another
+  component that needs a Microsoft signature at boot, it strongly advises against
+  enrolling the keys, with an alarming warning, but leaves the choice to the user.
+  The download page asks to disable Secure Boot on computers with a dedicated
+  graphics card (any brand), or for users who do not want to use setup mode.
+- 2026-11-29: boot has a graphical screen, and the keyboard layout used to type
+  the LUKS passphrase can be set.
 - 2026-11-29: the disk is encrypted with LUKS, unlocked by a passphrase typed at
   boot, without TPM. It covers all written data (settings and personal files).
   This differs from ParticleOS.
