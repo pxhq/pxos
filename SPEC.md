@@ -99,3 +99,5 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
 - 2026-11-29: users add applications with Flatpak, from Flathub.
 - 2026-11-29: swap is zram only (`zram-generator`), with no swap on disk.
   Suspend to RAM is used; there is no hibernation (to be tested).
+- 2026-11-29: the encrypted partition uses btrfs, with no snapshots and no extra
+  tuning.
