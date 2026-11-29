@@ -43,7 +43,9 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
   who do not want to use setup mode.
 - 2026-11-29: boot hardening against physical tampering (to be tested):
   - users are asked to set a firmware (BIOS) password;
-  - only complete boot files (UKI) are signed;
+  - the only signed boot binaries are `systemd-boot`, complete boot files (UKI),
+    the keyboard addons and `fwupdx64.efi`; never a bare kernel;
+  - without Secure Boot, nothing protects the boot files against tampering;
   - unauthenticated boot credentials are refused
     (`systemd.credentials_boot_policy=strict`);
   - `/usr` must be signed and the root partition encrypted;
@@ -56,6 +58,8 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
 - 2026-11-29: the signing key on GitHub is kept in an environment usable only from
   the protected main branch, and third-party actions are pinned. Signing needs no
   manual approval; revisit this before the definitive key.
+- 2026-11-29: the kernel runs in lockdown, `lockdown=integrity` in the signed
+  boot file (to be tested, suspend included).
 - 2026-11-29: firmware updates are offered through `fwupd`, whose EFI binary
   (`fwupdx64.efi`) is signed with the pxOS key (to be tested).
 - 2026-11-29: the download page provides a signed checksum of the installation
