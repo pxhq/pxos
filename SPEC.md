@@ -22,3 +22,6 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
   command to change version (unlike Ubuntu).
 - Open: the update mechanism, likely bootc (as in Fedora Kinoite) or A/B (as in
   ParticleOS).
+- 2026-11-29: Arch + bootc is dropped (see `research/update-model.md`). The two
+  remaining options, Arch + A/B and Fedora + bootc, are tested for automatic
+  rollback before choosing.
