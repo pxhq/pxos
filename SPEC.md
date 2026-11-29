@@ -55,6 +55,9 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
 - 2026-11-29: the key on GitHub is a development key, acceptable only while nobody
   uses pxOS as a daily driver. A definitive key, never stored on GitHub, is
   created with the move to Forgejo, and in any case before anyone does.
+- 2026-11-29: development happens in public: the `pxos` repository is public
+  (replacing the private one), and update images are published as GitHub releases,
+  marked as development builds that are not meant to be used.
 - 2026-11-29: boot has a graphical screen, and the keyboard layout used to type
   the LUKS passphrase can be set.
 - 2026-11-29: the disk is encrypted with LUKS, unlocked by a passphrase typed at
