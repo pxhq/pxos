@@ -20,8 +20,7 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
   as a whole, and can go back to the previous version.
 - 2026-11-29: pxOS is rolling for the user: no release upgrades and no special
   command to change version (unlike Ubuntu).
-- Open: the update mechanism, likely bootc (as in Fedora Kinoite) or A/B (as in
-  ParticleOS).
-- 2026-11-29: Arch + bootc is dropped (see `research/update-model.md`). The two
-  remaining options, Arch + A/B and Fedora + bootc, are tested for automatic
-  rollback before choosing.
+- 2026-11-29: Arch + bootc is dropped (see `research/update-model.md`).
+- 2026-11-29: pxOS is built on Arch Linux and updates by A/B slots with systemd
+  (`systemd-sysupdate`, `systemd-boot` boot counting), chosen over Fedora +
+  bootc after the rollback tests in `research/update-model.md`.
