@@ -113,5 +113,5 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
 - 2026-11-30: only system applications (such as the file manager, the terminal or
   Filelight) are installed as native packages. All others, the web browser
   included, are Flatpaks.
-- 2026-11-30: Waterfox is preinstalled: the installed system downloads it from
+- 2026-11-30: Firefox is preinstalled: the installed system downloads it from
   Flathub with `flatpak preinstall` once a network is available (to be tested).
