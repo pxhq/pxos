@@ -113,8 +113,8 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
 - 2026-11-30: only system applications (such as the file manager, the terminal or
   Filelight) are installed as native packages. All others, the web browser
   included, are Flatpaks.
-- 2026-11-30: Firefox is preinstalled: the installed system downloads it from
-  Flathub with `flatpak preinstall` once a network is available (to be tested).
-- 2026-11-30: on the live system, Firefox is installed on demand: a shortcut runs a
-  script that downloads it into memory. The script warns about memory only on the
-  live system (to be tested).
+- 2026-11-30: Firefox and VLC are not preinstalled. On both the live and the
+  installed system, a shortcut runs a script that installs the application from
+  Flathub when the user asks for it, and applies all of the pxOS customization. On
+  the live system the application goes into memory, and the script warns about
+  memory only there (to be tested).
