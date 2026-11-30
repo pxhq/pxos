@@ -115,3 +115,6 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
   included, are Flatpaks.
 - 2026-11-30: Firefox is preinstalled: the installed system downloads it from
   Flathub with `flatpak preinstall` once a network is available (to be tested).
+- 2026-11-30: on the live system, Firefox is installed on demand: a shortcut runs a
+  script that downloads it into memory. The script warns about memory only on the
+  live system (to be tested).
