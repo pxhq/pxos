@@ -110,3 +110,6 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
   without a passphrase (to be tested).
 - 2026-11-29: Flatpak applications are updated automatically in the background.
 - 2026-11-30: the network (Wi-Fi and wired) is managed by NetworkManager.
+- 2026-11-30: only system applications (such as the file manager, the terminal or
+  Filelight) are installed as native packages. All others, the web browser
+  included, are Flatpaks.
