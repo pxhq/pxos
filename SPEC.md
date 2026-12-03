@@ -118,3 +118,6 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
   Flathub when the user asks for it, and applies all of the pxOS customization. On
   the live system the application goes into memory, and the script warns about
   memory only there (to be tested).
+- 2026-12-03: pxOS targets x86-64 PCs with UEFI and Intel or AMD graphics, whose
+  drivers are part of the Arch kernel. NVIDIA graphics are not supported. The
+  download page lists the computers it was tested on.
