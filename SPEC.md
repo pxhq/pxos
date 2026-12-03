@@ -109,9 +109,10 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
 - 2026-11-29: at the passphrase prompt, the computer powers off after 5 minutes
   without a passphrase (to be tested).
 - 2026-11-29: Flatpak applications are updated automatically in the background.
-- 2026-11-30: the network (Wi-Fi and wired) is managed by NetworkManager.
-- 2026-11-30: only system applications (such as the file manager, the terminal or
-  Filelight) are installed as native packages. All others, the web browser
+- 2026-11-30: the network (Wi-Fi and wired) is managed by NetworkManager. On hold
+  with pxDE (2026-12-03): it was chosen because Quickshell supports it.
+- 2026-11-30: only system applications (such as the file manager or the terminal)
+  are installed as native packages. All others, the web browser
   included, are Flatpaks.
 - 2026-11-30: Firefox and VLC are not preinstalled. On both the live and the
   installed system, a shortcut runs a script that installs the application from
@@ -121,3 +122,5 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
 - 2026-12-03: pxOS targets x86-64 PCs with UEFI and Intel or AMD graphics, whose
   drivers are part of the Arch kernel. NVIDIA graphics are not supported. The
   download page lists the computers it was tested on.
+- 2026-12-03: pxDE is on hold while other approaches are explored. pxOS decisions
+  stand, except those marked as on hold with pxDE.
