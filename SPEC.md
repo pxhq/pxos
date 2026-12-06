@@ -124,3 +124,6 @@ few files, rules, tools and dependencies as possible, and nothing "just in case"
   download page lists the computers it was tested on.
 - 2026-12-03: pxDE is on hold while other approaches are explored. pxOS decisions
   stand, except those marked as on hold with pxDE.
+- 2026-12-06: whatever the base, an installed system keeps only two versions: the
+  current one and the previous one, kept only in case a broken update gets through.
+  The ISO ships a single version.
